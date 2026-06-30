@@ -195,7 +195,7 @@
     </div>
 
     <div id="game"></div>
-    <div class="foot">20-second head start from your first control input. After that, a learning pop-up appears every 10 seconds. After the 7th pop-up, the game restarts.</div>
+    <div class="foot">20-second head start from your first control input. After that, a learning pop-up appears every 10 seconds. After the 9th pop-up, the game ends.</div>
 
     <div id="quizHud" aria-live="polite">
       <div class="hud-card"><span class="hud-label">Pop-ups</span><span id="popupValue" class="hud-value">0/3</span></div>
@@ -398,7 +398,17 @@ const EDUCATIONAL_POPUPS = [
   {
     title: "Pop-Up 7: Test Before You Teach",
     body: "Before using a game with students, check the questions, directions, scoring, mobile controls, feedback, and alignment. Fun matters, but learning comes first.",
-    button: "Restart Game"
+    button: "Keep Playing"
+  },
+  {
+    title: "Pop-Up 8: Overlaying Flash Games",
+    body: "One way to gamify learning is by layering questions, notes, or reflection prompts over an existing game. The game creates energy and attention, but the learning comes from the teacher-designed content. The key is not just letting students play; it is using the game as a structure for review, decision-making, feedback, and discussion. This game could be a great example of one!",
+    button: "Keep Playing"
+  },
+  {
+    title: "Pop-Up 9: What We Will Learn Today",
+    body: "Today, we will explore how to use gamification to make learning more engaging without letting the game replace the lesson. We will look at templates, AI-built games, and remix-style activities while focusing on strong questions. Now it is sadly time to end our game and pay attention to the presenter...",
+    button: "End Game"
   }
 ];
 
@@ -483,7 +493,7 @@ function continueLesson() {
   overlay.classList.add('quiz-hidden');
   document.body.classList.remove('quiz-active');
   if (popupIndex >= EDUCATIONAL_POPUPS.length) {
-    location.reload();
+    finishLesson();
   } else {
     resumeEmulatorGame();
     schedulePopup(NEXT_DELAY);
@@ -499,7 +509,7 @@ function finishLesson() {
   nextEl.textContent = 'Done';
   popupValue.textContent = EDUCATIONAL_POPUPS.length + '/' + EDUCATIONAL_POPUPS.length;
   questionEl.textContent = 'Lesson Finished!';
-  feedbackEl.textContent = 'You completed all three educational checkpoints. Great job!';
+  feedbackEl.textContent = 'You completed all nine educational checkpoints. Great job!';
   continueBtn.textContent = 'Restart';
   continueBtn.onclick = () => location.reload();
   overlay.classList.remove('quiz-hidden');
